@@ -12,6 +12,30 @@
   box-sizing: border-box;
 }
 
+/* Custom Neon Text Selection */
+::selection {
+  background: var(--hot-pink);
+  color: #ffffff;
+}
+
+/* Custom 90s Scrollbar */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--window-gray);
+  border-left: 2px solid #8a7fa1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hot-pink), var(--cyber-blue));
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #5c4b7d;
+  border-bottom: 2px solid #5c4b7d;
+}
+
 /* Pastel Sunset Sky + Cyan Retro Grid Background */
 body {
   font-family: "Courier New", Courier, monospace;
@@ -29,36 +53,92 @@ body {
   text-align: center;
 }
 
+/* Subtle CRT Monitor Scanlines */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
 /* Classic 90s Beveled Window Title Bar for H1 */
 h1 {
   font-family: "Times New Roman", Times, serif;
   font-style: italic;
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   letter-spacing: 2px;
   color: #ffffff;
   background: var(--win-title);
   padding: 14px 20px;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
   border-top: 3px solid #ffffff;
   border-left: 3px solid #ffffff;
   border-right: 3px solid #5c4b7d;
   border-bottom: 3px solid #5c4b7d;
   box-shadow: 6px 6px 0px rgba(36, 25, 52, 0.25);
   text-shadow: 2px 2px 0px #7b2cbf;
+  overflow: hidden;
 }
 
-/* Section Headings */
+/* Retro OS Window Controls on H1 */
+h1::after {
+  content: " [ _ ] [ □ ] [ X ]";
+  font-family: "Courier New", Courier, monospace;
+  font-style: normal;
+  font-size: 0.85rem;
+  float: right;
+  letter-spacing: 0;
+  margin-top: 8px;
+}
+
+/* Retro Scrolling Marquee Ticker */
+marquee {
+  background-color: rgba(255, 255, 255, 0.78);
+  color: #6a00f4;
+  font-weight: bold;
+  letter-spacing: 2px;
+  padding: 8px 0;
+  margin: 14px 0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #8a7fa1;
+  border-bottom: 2px solid #8a7fa1;
+  box-shadow: 4px 4px 0px var(--cyber-blue);
+}
+
+/* Section Headings with Vaporwave Sparkles */
 h2 {
   font-family: "Courier New", Courier, monospace;
   font-size: 1.3rem;
   text-transform: uppercase;
   letter-spacing: 3px;
   color: var(--text-dark);
-  background-color: rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.72);
   border: 2px solid #ffffff;
   padding: 8px 14px;
   margin-top: 35px;
   box-shadow: 4px 4px 0px var(--hot-pink);
+}
+
+h2::before {
+  content: "✧ ";
+  color: #ff2a85;
+}
+
+h2::after {
+  content: " ✧";
+  color: #0096c7;
 }
 
 /* Images Framed in Retro OS Windows */
@@ -72,6 +152,12 @@ img {
   border-right: 3px solid #6c647d;
   border-bottom: 3px solid #6c647d;
   box-shadow: 6px 6px 0px rgba(1, 205, 254, 0.5);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Soft Vaporwave Aura on Image Hover */
+img:hover {
+  box-shadow: 0 0 18px rgba(255, 113, 206, 0.7), 6px 6px 0px rgba(1, 205, 254, 0.65);
 }
 
 /* Paragraphs / Artist Statement / Reading Responses */
@@ -106,7 +192,13 @@ li a {
   border-right: 3px solid #6c647d;
   border-bottom: 3px solid #6c647d;
   box-shadow: 4px 4px 0px var(--cyber-blue);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+/* Menu Pointer on Project Buttons */
+li a::before {
+  content: "▸ ";
+  color: #ff2a85;
 }
 
 li a:hover {
@@ -115,6 +207,16 @@ li a:hover {
   text-decoration: none;
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0px var(--hot-pink);
+}
+
+/* Physical 90s Button Press Effect on Click */
+li a:active {
+  transform: translate(2px, 2px);
+  border-top: 3px solid #6c647d;
+  border-left: 3px solid #6c647d;
+  border-right: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  box-shadow: 1px 1px 0px var(--cyber-blue);
 }
 
 /* Standard Links */
@@ -127,4 +229,76 @@ a {
 a:hover {
   color: #ff2a85;
   text-decoration: underline;
+}
+
+/* Persistent Footer */
+footer {
+  margin-top: 45px;
+  font-size: 0.85rem;
+}
+
+footer p {
+  background-color: rgba(36, 25, 52, 0.88);
+  color: #ffffff;
+  border: 2px solid var(--cyber-blue);
+  box-shadow: 4px 4px 0px var(--hot-pink);
+  padding: 10px 16px;
+}
+
+/* Mobile Screen Adjustments */
+@media (max-width: 600px) {
+  body {
+    margin: 15px auto;
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  h1::after {
+    display: none;
+  }
+}
+
+/* Standard Links */
+a {
+  color: #6a00f4;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #ff2a85;
+  text-decoration: underline;
+}
+
+/* Persistent Footer */
+footer {
+  margin-top: 45px;
+  font-size: 0.85rem;
+}
+
+footer p {
+  background-color: rgba(36, 25, 52, 0.88);
+  color: #ffffff;
+  border: 2px solid var(--cyber-blue);
+  box-shadow: 4px 4px 0px var(--hot-pink);
+  padding: 10px 16px;
+}
+
+/* Mobile Screen Adjustments */
+@media (max-width: 600px) {
+  body {
+    margin: 15px auto;
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  h1::after {
+    display: none;
+  }
 }
